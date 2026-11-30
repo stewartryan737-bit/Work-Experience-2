@@ -1,34 +1,39 @@
-import React, { useState } from 'react'
-import Dialog from '../components/Dialog'
-import { PLAN_ORDER } from '../utils/format'
+import React, { useState } from "react";
+import Dialog from "../components/Dialog";
+import { PLAN_ORDER } from "../utils/format";
 
 const SEAT_LIMITS = {
   Starter: 3,
   Growth: 25,
   Enterprise: 500,
-}
+};
 
-export default function PlanEditorDialog({ customer, api, onClose }) {
-  const [plan, setPlan] = useState(customer.plan)
-  const [seats, setSeats] = useState(customer.seats)
-  const [saving, setSaving] = useState(false)
-  const [error, setError] = useState(null)
+export default function PlanEditorDialog({ customer, api, onClose, onSaved }) {
+  const [plan, setPlan] = useState(customer.plan);
+  const [seats, setSeats] = useState(customer.seats);
+  const [saving, setSaving] = useState(false);
+  const [error, setError] = useState(null);
 
-  const limit = SEAT_LIMITS[plan]
-  const seatsNumber = Number(seats)
-  const valid = Number.isInteger(seatsNumber) && seatsNumber >= 1 && seatsNumber <= limit
+  const limit = SEAT_LIMITS[plan];
+  const seatsNumber = Number(seats);
+  const valid =
+    Number.isInteger(seatsNumber) && seatsNumber >= 1 && seatsNumber <= limit;
 
   async function save(event) {
-    event.preventDefault()
-    if (!valid || saving) return
-    setSaving(true)
-    setError(null)
+    event.preventDefault();
+    if (!valid || saving) return;
+    setSaving(true);
+    setError(null);
     try {
-      await api.patch(`/api/customers/${customer.id}`, { plan, seats: seatsNumber })
-      onClose()
+      const updated = await api.patch(`/api/customers/${customer.id}`, {
+        plan,
+        seats: seatsNumber,
+      });
+      onSaved?.(updated);
+      onClose();
     } catch (err) {
-      setError(err.message)
-      setSaving(false)
+      setError(err.message);
+      setSaving(false);
     }
   }
 
@@ -38,11 +43,21 @@ export default function PlanEditorDialog({ customer, api, onClose }) {
       onClose={onClose}
       footer={
         <>
-          <button type="button" className="btn btn--ghost" onClick={onClose} disabled={saving}>
+          <button
+            type="button"
+            className="btn btn--ghost"
+            onClick={onClose}
+            disabled={saving}
+          >
             Cancel
           </button>
-          <button type="submit" form="plan-editor" className="btn btn--primary" disabled={!valid || saving}>
-            {saving ? 'Saving…' : 'Save changes'}
+          <button
+            type="submit"
+            form="plan-editor"
+            className="btn btn--primary"
+            disabled={!valid || saving}
+          >
+            {saving ? "Saving…" : "Save changes"}
           </button>
         </>
       }
@@ -50,7 +65,11 @@ export default function PlanEditorDialog({ customer, api, onClose }) {
       <form id="plan-editor" onSubmit={save} className="form">
         <label className="field">
           <span className="field__label">Plan</span>
-          <select className="input" value={plan} onChange={(e) => setPlan(e.target.value)}>
+          <select
+            className="input"
+            value={plan}
+            onChange={(e) => setPlan(e.target.value)}
+          >
             {PLAN_ORDER.map((name) => (
               <option key={name} value={name}>
                 {name}
@@ -77,5 +96,5 @@ export default function PlanEditorDialog({ customer, api, onClose }) {
         {error && <div className="alert alert--error">{error}</div>}
       </form>
     </Dialog>
-  )
+  );
 }
