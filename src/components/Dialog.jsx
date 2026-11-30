@@ -1,4 +1,4 @@
-import React, { useEffect, useRef } from "react";
+import React, { useEffect, useRef } from 'react'
 
 export default function Dialog({ title, onClose, children, footer }) {
   const panelRef = useRef(null);
@@ -6,33 +6,33 @@ export default function Dialog({ title, onClose, children, footer }) {
   useEffect(() => {
     function onKey(event) {
       if (event.key === "Escape") {
-        onClose();
+        onClose()
       }
     }
-    document.addEventListener("keydown", onKey);
-    const previous = document.body.style.overflow;
-    document.body.style.overflow = "hidden";
+    document.addEventListener('keydown', onKey)
+    const previous = document.body.style.overflow
+    document.body.style.overflow = 'hidden'
     return () => {
-      document.removeEventListener("keydown", onKey);
-      document.body.style.overflow = previous;
-    };
-  }, [onClose]);
+      document.removeEventListener('keydown', onKey)
+      document.body.style.overflow = previous
+    }
+  }, [onClose])
 
   useEffect(() => {
-    const opener = document.activeElement;
+    const opener = document.activeElement
     const first =
       panelRef.current &&
       panelRef.current.querySelector(
-        "input, select, textarea, button, a[href]",
+        'input, select, textarea, button, a[href]',
       );
-    if (first) first.focus();
+    if (first) first.focus()
 
     return () => {
       setTimeout(() => {
-        if (opener && typeof opener.focus === "function") opener.focus();
-      }, 0);
-    };
-  }, []);
+        if (opener && typeof opener.focus === 'function') opener.focus();
+      }, 0)
+    }
+  }, [])
 
   return (
     <div
@@ -61,5 +61,5 @@ export default function Dialog({ title, onClose, children, footer }) {
         {footer && <div className="dialog__foot">{footer}</div>}
       </div>
     </div>
-  );
+  )
 }
