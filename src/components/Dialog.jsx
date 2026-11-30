@@ -7,25 +7,6 @@ export default function Dialog({ title, onClose, children, footer }) {
     function onKey(event) {
       if (event.key === "Escape") {
         onClose();
-      } else if (event.key === "Tab") {
-        const focusableElements = panelRef.current.querySelectorAll(
-          "input, select, textarea, button, a[href]",
-        );
-        const firstElement = focusableElements[0];
-        const lastElement = focusableElements[focusableElements.length - 1];
-        const activeElement = document.activeElement;
-
-        if (event.shiftKey) {
-          if (activeElement === firstElement) {
-            event.preventDefault();
-            lastElement.focus();
-          }
-        } else {
-          if (activeElement === lastElement) {
-            event.preventDefault();
-            firstElement.focus();
-          }
-        }
       }
     }
     document.addEventListener("keydown", onKey);
