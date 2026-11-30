@@ -11,7 +11,6 @@ export default function Dialog({ title, onClose, children, footer }) {
         const focusableElements = panelRef.current.querySelectorAll(
           "input, select, textarea, button, a[href]",
         );
-        if (!focusableElements.length) return;
         const firstElement = focusableElements[0];
         const lastElement = focusableElements[focusableElements.length - 1];
         const activeElement = document.activeElement;
@@ -48,7 +47,9 @@ export default function Dialog({ title, onClose, children, footer }) {
     if (first) first.focus();
 
     return () => {
-      if (opener && typeof opener.focus === "function") opener.focus();
+      setTimeout(() => {
+        if (opener && typeof opener.focus === "function") opener.focus();
+      }, 0);
     };
   }, []);
 
