@@ -5,8 +5,30 @@ export default function Dialog({ title, onClose, children, footer }) {
 
   useEffect(() => {
     function onKey(event) {
-      if (event.key === "Escape") onClose();
-    } 
+      if (event.key === "Escape") {
+        onClose();
+      } else if (event.key === "Tab") {
+        const focusableElements = panelRef.current.querySelectorAll(
+          "input, select, textarea, button, a[href]",
+        );
+        if (!focusableElements.length) return;
+        const firstElement = focusableElements[0];
+        const lastElement = focusableElements[focusableElements.length - 1];
+        const activeElement = document.activeElement;
+
+        if (event.shiftKey) {
+          if (activeElement === firstElement) {
+            event.preventDefault();
+            lastElement.focus();
+          }
+        } else {
+          if (activeElement === lastElement) {
+            event.preventDefault();
+            firstElement.focus();
+          }
+        }
+      }
+    }
     document.addEventListener("keydown", onKey);
     const previous = document.body.style.overflow;
     document.body.style.overflow = "hidden";
@@ -20,7 +42,9 @@ export default function Dialog({ title, onClose, children, footer }) {
     const opener = document.activeElement;
     const first =
       panelRef.current &&
-      panelRef.current.querySelector("input, select, button");
+      panelRef.current.querySelector(
+        "input, select, textarea, button, a[href]",
+      );
     if (first) first.focus();
 
     return () => {
