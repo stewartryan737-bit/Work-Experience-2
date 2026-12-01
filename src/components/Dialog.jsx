@@ -1,11 +1,11 @@
 import React, { useEffect, useRef } from 'react'
 
 export default function Dialog({ title, onClose, children, footer }) {
-  const panelRef = useRef(null);
+  const panelRef = useRef(null)
 
   useEffect(() => {
     function onKey(event) {
-      if (event.key === "Escape") {
+      if (event.key === 'Escape') {
         onClose()
       }
     }
@@ -20,16 +20,12 @@ export default function Dialog({ title, onClose, children, footer }) {
 
   useEffect(() => {
     const opener = document.activeElement
-    const first =
-      panelRef.current &&
-      panelRef.current.querySelector(
-        'input, select, textarea, button, a[href]',
-      );
+    const first = panelRef.current && panelRef.current.querySelector('input, select, textarea, button, a[href]')
     if (first) first.focus()
 
     return () => {
       setTimeout(() => {
-        if (opener && typeof opener.focus === 'function') opener.focus();
+        if (opener && typeof opener.focus === 'function') opener.focus()
       }, 0)
     }
   }, [])
