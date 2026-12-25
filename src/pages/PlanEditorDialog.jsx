@@ -5,6 +5,7 @@ import { PLAN_ORDER } from '../utils/format'
 const SEAT_LIMITS = {
   Starter: 3,
   Growth: 25,
+  Enterprise: 500,
 }
 
 export default function PlanEditorDialog({ customer, api, onClose }) {
