@@ -1,7 +1,6 @@
 import React, { useEffect, useState } from 'react'
 import { useOutletContext } from 'react-router-dom'
 import PageHeader from '../components/PageHeader'
-import { TableSkeleton } from '../components/Skeleton'
 import ActivityFeed from './activity/ActivityFeed'
 import { EVENT_TYPES } from './activity/eventTypes'
 import { formatNumber } from '../utils/format'
@@ -28,12 +27,8 @@ export default function ActivityPage() {
     }
   }, [account])
 
-  // Apply the search a beat after the last keystroke rather than on every one.
- 
-
- 
-
-  const countsByType = {}
+  
+const countsByType = {}
   for (const event of events) {
     countsByType[event.type] = (countsByType[event.type] || 0) + 1
   }
@@ -74,13 +69,9 @@ export default function ActivityPage() {
       </div>
 
      
-      <div className="card">
-        {loading ? (
-          <TableSkeleton rows={12} columns={3} />
-        ) : (
-          <ActivityFeed events={events} compact={density === 'compact'} />
-        )}
-      </div>
+     
+      <ActivityFeed events={events} compact={density === 'compact'} loading={loading} />
+       
     </div>
   )
 }

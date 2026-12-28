@@ -2,17 +2,15 @@ import React, { useEffect, useState, useMemo } from 'react'
 import EventRow from './EventRow'
 import EmptyState from '../../components/EmptyState'
 import { EVENT_TYPES } from './eventTypes'
+import { TableSkeleton } from '../../components/Skeleton'
 
 const SEARCH_DELAY_MS = 250
 
-export default function ActivityFeed({ events, compact, total }) {
+export default function ActivityFeed({ events, compact, loading }) {
    const [query, setQuery] = useState('')
     const [appliedQuery, setAppliedQuery] = useState('')
     const [type, setType] = useState('all')
-  if (events.length === 0) {
-    return <EmptyState title="No matching events" body={`Nothing in the last ${total} events matches your filters.`} />
-  }
-
+  
    useEffect(() => {
     const timer = setTimeout(() => setAppliedQuery(query), SEARCH_DELAY_MS)
     return () => clearTimeout(timer)
@@ -58,7 +56,11 @@ export default function ActivityFeed({ events, compact, total }) {
               ))}
             </div>
           </div>
-          {!filtered.length ? (
+          <div className="card">
+            {loading ? (
+              <TableSkeleton rows={12} columns={3} />
+            ) : !filtered.length ? (
+              
             <EmptyState title="No matching events" body={`Nothing in the last ${events.length} events matches your filters.`} />
           ) : (
             <div className={`feed ${compact ? 'feed--compact' : ''}`}>
@@ -72,6 +74,7 @@ export default function ActivityFeed({ events, compact, total }) {
               </ul>
             </div>
           )}
+        </div>
      </>
   )
 }
